@@ -1,0 +1,39 @@
+---
+name: prove
+description: "Prove a ticket, a spec or a release on the real app, as a user, and report pass, fail or blocked for each check and acceptance criterion. Changes no code."
+---
+
+Prove what the caller names: a ticket, a spec or a release. First read `docs/agents/proof.md` on the branch you prove, so a recipe the diff adds counts: it gives the login steps and one recipe per surface. If the file is missing, report everything as blocked, with the reason "no proof config".
+
+## Steps
+
+1. **Find the scope.**
+   - Ticket: the base is the integration branch the caller names; the criteria are the ticket's acceptance criteria.
+   - Spec: the base is the spec's target branch; the criteria are the spec's use cases and every acceptance criterion of its tickets.
+   - Release: no base; the criteria are every use case of every spec in the release.
+
+   Prove the branch that is checked out. Find the surfaces its diff touches (`git diff <base>...HEAD`), from each recipe's paths (folder prefixes). A release touches every surface, and runs each check's whole-project form, which the recipe gives. If the diff touches a folder that no recipe covers, name the surface by its top folder and report it as blocked, with the reason "no recipe for <surface>"; the caller writes the recipe. Every criterion on that surface is blocked too.
+2. **Run the checks** of each touched surface's recipe (lint, types, tests), with the base in place of `<base>`. One line per check; a surface with no recipe gets one blocked line. If a check fails, report the checks with no Criteria section and stop: the caller fixes them and proves again. If a check is blocked, go on with the other surfaces.
+3. **Start** each touched surface as its recipe says.
+4. **Log in** with the steps in `proof.md`. If the login fails, every criterion that needs it is blocked.
+5. **Prove each criterion as a user**, on its surface, as the recipe says: the web app through the Chrome DevTools MCP in the debug Chrome, the API with HTTP calls, the builder with its local container. For a module that isn't merged yet, use the recipe's stubs. If a criterion fails, go on with the others. Ignore popups from the browser's extensions and errors that the criterion doesn't touch, such as a missing favicon.
+6. **Stop** what you started: servers, containers and the browser pages you opened.
+7. **Report**, in this shape:
+
+   ```markdown
+   **Proof: pass | fail | blocked**
+
+   ## Checks
+   - <check>: pass | fail | blocked: <one-line reason>
+
+   ## Criteria
+   - <criterion>: pass | fail | blocked: <one-line reason>
+   ```
+
+   The proof passes only when every line passes. It fails if any line fails; otherwise it's blocked if any line is blocked. Every line gets a reason; a fail line says what you saw.
+
+## Rules
+
+- A criterion passes only when you see its expected result on the real surface. Code that compiles, a test you didn't run, or your own reading of the diff is not a pass.
+- **Fail** means the code is wrong. **Blocked** means you couldn't run the check or the criterion (login failed, Chrome closed, a sample missing, no recipe); never report either one as a pass.
+- Change no code, make no commits and record no PR flags: the caller fixes and flags.

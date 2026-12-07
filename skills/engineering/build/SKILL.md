@@ -16,12 +16,14 @@ Call the Skill tool with "implement-spec" on the spec the user names, with the r
    3. Call the Skill tool with "review" on the ticket's diff against the integration branch, for the ticket, with the findings rejected in earlier rounds so it doesn't report them again.
    4. If the proof fails or the review has findings you accept, go back to 1 for them. After 5 rounds, record a PR flag for each problem left.
 
+   If the proof is blocked, a code fix can't help: record a PR flag for each blocked line and go on without a new round for it. If it's blocked because a surface has no recipe, write the recipe in `docs/agents/proof.md` in the shape that file gives, record a PR flag for it, and prove again.
+
    Also record a PR flag for a decision you would normally ask the user about, where you took the recommended option instead: a gap in the spec, a change to what the spec agreed, a one-way door, or something you couldn't do. A problem you fixed, proved and reviewed is not a flag. Codex not running doesn't count, because it's optional.
 4. **Review the whole spec** (step 7, in place of code-review), at most 5 rounds:
    1. A fresh agent calls the Skill tool with "prove" on the whole spec.
    2. Call the Skill tool with "review" on the integration branch against the target branch, for the spec, with the findings rejected in earlier rounds so it doesn't report them again.
-   3. If the proof fails or the review has findings you accept, a new implementer fixes them with rule 3's `tdd` step only; the next round proves and reviews its work. Once its work merges, go back to 1. After 5 rounds, record a PR flag for each problem left.
-5. **Open and finish the PR.** Open the PR as a draft after the first merge (step 3), even though the tracker closes work by transition. At step 8, call the Skill tool with "pr" on the PR, with the PR flags file. When the PR completes, close the spec and each of its tickets, as the tracker doc's Close says. Until then, for the frontier, a ticket counts as done once it merges into the integration branch.
+   3. If the proof fails or the review has findings you accept, a new implementer fixes them with rule 3's `tdd` step only; the next round proves and reviews its work. Once its work merges, go back to 1. After 5 rounds, record a PR flag for each problem left. If the proof is blocked, record a PR flag for each blocked line and go on.
+5.**Open and finish the PR.** Open the PR as a draft after the first merge (step 3), even though the tracker closes work by transition. At step 8, call the Skill tool with "pr" on the PR, with the PR flags file. When the PR completes, close the spec and each of its tickets, as the tracker doc's Close says. Until then, for the frontier, a ticket counts as done once it merges into the integration branch.
 
 ## PR flags
 
