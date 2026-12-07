@@ -20,6 +20,7 @@ Finish the PR the caller names. If the caller names a PR flags file, its entries
 2. **Flag a one-way door.** If Merge Danger says one-way and no entry in the PR flags file already covers it, append one.
 3. **Post the PR flags.** Read the PR flags file and drop any entry that an earlier one already covers. Post each remaining entry as its own PR thread, with the entry minus its Where line as its text, on the line its quote now sits on. A `general` entry gets a thread without a line; one whose quote is no longer in the diff gets a thread without a line that keeps its Where line.
 4. **Publish.** If the PR is a draft, publish it. If you posted no PR flags, set auto-complete as the repo's instructions say; otherwise leave the merge to a person.
+5. **Learn from "not a flag".** While you watch the PR, if a reviewer replies "not a flag" on a PR flag thread, draft the change to the PR flag rules in `build` that would have kept that flag off, and give it to the user for approval. Example: a flag on a naming choice leads to the rule "naming choices are not flags".
 
 ## Template
 
