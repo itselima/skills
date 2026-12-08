@@ -10,9 +10,9 @@ Prove what the caller names: a ticket, a spec or a release. First read `docs/age
 1. **Find the scope.**
    - Ticket: the base is the integration branch the caller names; the criteria are the ticket's acceptance criteria.
    - Spec: the base is the spec's target branch; the criteria are the spec's use cases and every acceptance criterion of its tickets.
-   - Release: no base; the criteria are every use case of every spec in the release.
+   - Release: the base is the branch the release merges into, which the caller names; the criteria are every use case of every spec in the release.
 
-   Prove the branch that is checked out. Find the surfaces its diff touches (`git diff <base>...HEAD`), from each recipe's paths (folder prefixes). A release touches every surface, and runs each check's whole-project form, which the recipe gives. If the diff touches a folder that no recipe covers, name the surface by its top folder and report it as blocked, with the reason "no recipe for <surface>"; the caller writes the recipe. Every criterion on that surface is blocked too.
+   Prove the branch that is checked out. Find the surfaces its diff touches (`git diff <base>...HEAD`), from each recipe's paths (folder prefixes). If the diff touches a folder that no recipe covers, name the surface by its top folder and report it as blocked, with the reason "no recipe for <surface>"; the caller writes the recipe. Every criterion on that surface is blocked too.
 2. **Run the checks** of each touched surface's recipe (lint, types, tests), with the base in place of `<base>`. One line per check; a surface with no recipe gets one blocked line. If a check fails, report the checks with no Criteria section and stop: the caller fixes them and proves again. If a check is blocked, go on with the other surfaces.
 3. **Start** each touched surface as its recipe says.
    - Ticket: start your own instance of each surface the diff changes, on free ports given through env (`PORT`), never hard-coded; other agents prove other tickets at the same time. A surface the diff doesn't change can use one shared instance built from the integration branch.
