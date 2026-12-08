@@ -16,7 +16,7 @@ Call the Skill tool with "implement-spec" on the spec the user names, with the r
    3. Call the Skill tool with "review" on the ticket's diff against the integration branch, for the ticket, with the findings rejected in earlier rounds so it doesn't report them again.
    4. If the proof fails or the review has findings you accept, go back to 1 for them. After 5 rounds, record a PR flag for each problem left.
 
-   If the proof is blocked, a code fix can't help: record a PR flag for each blocked line and go on without a new round for it. If it's blocked because a surface has no recipe, write the recipe in `docs/agents/proof.md` in the shape that file gives, record a PR flag for it, and prove again.
+   If the proof is blocked, a code fix can't help: record a PR flag for each blocked line and go on without a new round for it. If it's blocked because a surface has no recipe, write the recipe in the `## Proof` section of the surface's `CLAUDE.md`, in the shape the prove skill gives, record a PR flag for it, and prove again.
 
    Also record a PR flag for a decision you would normally ask the user about, where you took the recommended option instead: a gap in the spec, a change to what the spec agreed, a one-way door, or something you couldn't do. A problem you fixed, proved and reviewed is not a flag. A departure from an ADR, the scope or a best-practice page is a flag only if you can't bring the code back in line with the rule; if you can, fix it. Codex not running doesn't count, because it's optional.
 4. **Review the whole spec** (step 7, in place of code-review). First merge the target branch's tip into the integration branch, so the proof sees the other specs merged so far. Then run at most 5 rounds:
